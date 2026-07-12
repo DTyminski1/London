@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>George's Grand Tour · London — Coworth Park · August 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#1d2433; --paper:#f7f3ea; --card:#ffffff; --gold:#a8843c; --gold-soft:#d9c391;
+  --navy:#12263f; --rule:#e4dccb; --muted:#6b7280; --accent:#7c2d2d;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--paper);color:var(--ink);font-family:'Inter',system-ui,sans-serif;font-weight:300;line-height:1.65}
+h1,h2,h3,.brand{font-family:'Playfair Display',Georgia,serif}
+a{color:var(--gold);text-decoration:none;border-bottom:1px solid var(--gold-soft)}
+a:hover{color:var(--accent);border-bottom-color:var(--accent)}
+/* Top bar */
+header.top{background:var(--navy);color:#f5efe2;padding:14px 20px 0;position:sticky;top:0;z-index:50;box-shadow:0 2px 12px rgba(0,0,0,.25)}
+.brand{font-size:1.15rem;letter-spacing:.04em;color:#f0e6cf;text-align:center;margin-bottom:10px}
+.brand em{color:var(--gold-soft);font-style:italic}
+nav{display:flex;gap:6px;overflow-x:auto;padding-bottom:12px;scrollbar-width:thin}
+nav button{flex:0 0 auto;background:transparent;border:1px solid rgba(240,230,207,.3);color:#e8dfc8;
+  padding:6px 13px;border-radius:999px;font:500 .78rem 'Inter',sans-serif;cursor:pointer;white-space:nowrap;transition:.2s}
+nav button small{display:block;font-weight:300;font-size:.65rem;opacity:.75}
+nav button:hover{border-color:var(--gold-soft);color:#fff}
+nav button.active{background:var(--gold);border-color:var(--gold);color:#101a29}
+nav button.active small{opacity:.9}
+/* Pages */
+main{max-width:980px;margin:0 auto;padding:34px 22px 70px}
+section.page{display:none;animation:fade .45s ease}
+section.page.active{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.kicker{font-size:.72rem;letter-spacing:.24em;text-transform:uppercase;color:var(--gold);font-weight:600;margin-bottom:6px}
+h1{font-size:clamp(1.7rem,4vw,2.6rem);line-height:1.15;margin-bottom:6px}
+.deck{color:var(--muted);font-size:1.02rem;margin-bottom:24px;max-width:64ch}
+figure.hero{margin:0 0 26px;border-radius:14px;overflow:hidden;box-shadow:0 14px 34px rgba(18,38,63,.18)}
+figure.hero img{width:100%;height:min(48vw,420px);object-fit:cover;display:block}
+figcaption{font-size:.72rem;color:var(--muted);padding:8px 14px;background:var(--card);letter-spacing:.02em}
+/* Timeline */
+.tl{border-left:2px solid var(--gold-soft);margin:8px 0 30px;padding-left:0;list-style:none}
+.tl li{position:relative;padding:0 0 22px 26px}
+.tl li::before{content:"";position:absolute;left:-7px;top:8px;width:12px;height:12px;border-radius:50%;
+  background:var(--paper);border:3px solid var(--gold)}
+.tl .when{font:600 .72rem 'Inter';letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+.tl h3{font-size:1.18rem;margin:2px 0 4px}
+.tl p{max-width:68ch}
+/* Cards & grids */
+.grid{display:grid;gap:16px;margin:0 0 28px}
+.grid.g2{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.grid.g3{grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}
+.card{background:var(--card);border:1px solid var(--rule);border-radius:12px;padding:18px 20px}
+.card h3{font-size:1.05rem;margin-bottom:8px;color:var(--navy)}
+.card.note{background:#fdf6e6;border-color:#eadfbe}
+.card.hist{background:#eef2f7;border-color:#c9d6e4;margin-bottom:28px}
+.card.hist h3::before{content:"📜 "}
+.card ul{margin:4px 0 0 18px}
+.card li{margin-bottom:6px}
+figure.ph{margin:0;border-radius:10px;overflow:hidden;background:var(--card);border:1px solid var(--rule)}
+figure.ph img{width:100%;height:200px;object-fit:cover;display:block}
+.links{display:flex;flex-wrap:wrap;gap:10px;margin:6px 0 30px}
+.links a{background:var(--card);border:1px solid var(--rule);border-bottom:1px solid var(--rule);
+  border-radius:999px;padding:7px 16px;font-size:.8rem;font-weight:500;color:var(--navy);transition:.2s}
+.links a:hover{border-color:var(--gold);color:var(--gold)}
+.links a::after{content:" ↗";color:var(--gold)}
+.pager{display:flex;justify-content:space-between;gap:12px;margin-top:36px;border-top:1px solid var(--rule);padding-top:18px}
+.pager button{background:none;border:1px solid var(--rule);border-radius:10px;padding:10px 18px;cursor:pointer;
+  font:500 .85rem 'Inter';color:var(--navy);transition:.2s}
+.pager button:hover{border-color:var(--gold);color:var(--gold)}
+/* Home overview */
+.days{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));margin:26px 0}
+.day-card{background:var(--card);border:1px solid var(--rule);border-radius:12px;padding:16px 18px;cursor:pointer;transition:.2s}
+.day-card:hover{transform:translateY(-3px);box-shadow:0 10px 24px rgba(18,38,63,.12);border-color:var(--gold-soft)}
+.day-card .d{font:600 .7rem 'Inter';letter-spacing:.18em;text-transform:uppercase;color:var(--gold)}
+.day-card h3{font-size:1.08rem;margin:4px 0 4px}
+.day-card p{font-size:.85rem;color:var(--muted)}
+.divider{display:flex;align-items:center;gap:14px;margin:34px 0 18px;color:var(--gold);font-family:'Playfair Display';font-size:1.2rem}
+.divider::before,.divider::after{content:"";flex:1;height:1px;background:var(--rule)}
+footer{ text-align:center;color:var(--muted);font-size:.75rem;padding:30px 20px 50px}
+@media(max-width:640px){figure.ph img{height:160px}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="brand">George's Grand Tour · <em>London — Coworth Park</em> · August 2026</div>
+  <nav id="nav"></nav>
+</header>
+<main id="main">
+
+<!-- ═══════════════ HOME ═══════════════ -->
+<section class="page" id="home" data-title="Overview" data-sub="The Plan">
+  <div class="kicker">6 – 16 August 2026 · 11 days · 2 destinations</div>
+  <h1>London &amp; a Wedding at Coworth Park</h1>
+  <p class="deck">A week of Churchill, spies, martinis and markets in London — headquartered at Raffles London at The OWO on Whitehall — then out to the Berkshire countryside for THE WEDDING at Coworth Park before flying home Sunday. John "Rowdy" Rowzee joins us Saturday the 8th. And because George is the resident history buff, every day carries a 📜 history brief — this is a city with two thousand years of stories underfoot, and we're sleeping in one of them.</p>
+  <figure class="hero">
+    <img src="https://m.ahstatic.com/is/image/accorhotels/aja_p_6892-22?wid=1920" data-fb="https://commons.wikimedia.org/wiki/Special:FilePath/The_Old_War_Office_Building,_Whitehall.jpg?width=1200" alt="Raffles London at The OWO" onerror="imgFail(this)">
+    <figcaption>Home base: Raffles London at The OWO — the Old War Office, Whitehall</figcaption>
+  </figure>
+  <div class="days" id="dayCards"></div>
+  <div class="divider">Before we go</div>
+  <div class="grid g2">
+    <div class="card note">
+      <h3>Booking checklist</h3>
+      <ul>
+        <li><strong>Buckingham Palace State Rooms</strong> — open 9 Jul–27 Sep 2026; timed tickets sell out. Book Sun 9 Aug slot now (£33 advance).</li>
+        <li><strong>Windsor Castle</strong> — prebook Fri 14 Aug (£32 advance).</li>
+        <li><strong>Churchill War Rooms</strong> — timed entry, prebook Mon 10 Aug.</li>
+        <li><strong>Kioku by Endo</strong> rooftop dinner &amp; <strong>Rules</strong> — reserve both.</li>
+        <li><strong>London Eye</strong> — timed slot for Sun 9 Aug.</li>
+        <li><strong>Highgate Cemetery</strong> guided tour &amp; <strong>afternoon tea at Kensington Palace</strong> — both timed, Tue 11 Aug.</li>
+        <li><strong>Luminescence</strong> — ✓ already ticketed for Sat 8 Aug.</li>
+        <li><strong>Falconry at Coworth Park</strong> — book through the hotel concierge.</li>
+      </ul>
+    </div>
+    <div class="card note">
+      <h3>Two small flags</h3>
+      <ul>
+        <li><strong>Flight times:</strong> AA 136 leaves LAX Thu 6 Aug at 4:30 p.m. and is scheduled to land Heathrow at <strong>11:05 a.m. Friday 7 August</strong> (overnight eastbound). Worth double-checking the booking confirmation.</li>
+        <li><strong>Luminescence</strong> is staged at <strong>Westminster Cathedral</strong> (Victoria Street) — the great Byzantine-style Catholic cathedral — not Westminster Abbey. About a 15-minute walk from the Abbey; easy Uber from the hotel.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ THU 6 AUG ═══════════════ -->
+<section class="page" id="d06" data-title="Thu 6 Aug" data-sub="Wheels Up">
+  <div class="kicker">Thursday · 6 August 2026 · Day 1</div>
+  <h1>Wheels Up — LAX → London</h1>
+  <p class="deck">The adventure begins with champagne in the Flagship Lounge and an overnight hop across the Atlantic.</p>
+  <figure class="hero">
+    <img src="https://www.aa.com/content/images/travel-info/clubs/flagship-lounge-seating.jpg" alt="American Airlines Flagship Lounge" onerror="imgFail(this)">
+    <figcaption>The Flagship Lounge, LAX — our pre-departure rendezvous</figcaption>
+  </figure>
+  <ul class="tl">
+    <li><span class="when">~1:30 p.m.</span><h3>Meet in the Flagship Lounge</h3>
+      <p>We rendezvous in American's Flagship Lounge at LAX (Terminal 4, airside). Quiet corners, showers, a proper buffet with chef-inspired dishes, and self-serve champagne — the correct way to start a trip like this. Allow time to toast the itinerary properly.</p></li>
+    <li><span class="when">4:30 p.m.</span><h3>American Airlines Flight 136 departs</h3>
+      <p>Nonstop LAX → London Heathrow on the 777. Dinner over the Rockies, a movie, then lights out — it's an overnight flight, so sleep is the mission. Landing is scheduled for 11:05 the next morning, London time.</p></li>
+    <li><span class="when">Onboard</span><h3>Jet-lag strategy</h3>
+      <p>Set watches to London time at wheels-up. Eat early, skip the second glass of wine (debatable), and sleep as much as possible — Friday is designed to be gentle, but it ends with martinis.</p></li>
+  </ul>
+  <div class="links">
+    <a href="https://www.aa.com/i18n/travel-info/clubs/flagship-lounge.jsp" target="_blank">AA Flagship Lounge</a>
+    <a href="https://www.aa.com" target="_blank">American Airlines</a>
+  </div>
+  <div class="grid g2">
+    <figure class="ph"><img src="https://www.aa.com/content/images/travel-info/clubs/flagship-lounge-meals.jpg" alt="Flagship Lounge dining" onerror="imgFail(this)"></figure>
+    <div class="card"><h3>Flight card</h3>
+      <ul>
+        <li><strong>AA 136</strong> · LAX → LHR</li>
+        <li>Departs Thu 6 Aug, 4:30 p.m. PDT</li>
+        <li>Arrives Fri 7 Aug, 11:05 a.m. BST (verify against booking)</li>
+        <li>~10 hr 35 min nonstop</li>
+      </ul>
+    </div>
+  </div>
+  <div class="card hist"><h3>For the history buff</h3>
+    <p>The field we land on tomorrow was, until 1944, the hamlet of <strong>Heath Row</strong> — orchards and market gardens flattened for a wartime RAF airfield that never saw military use. It opened to civilian traffic on New Year's Day 1946 with army tents for terminals and duckboards over the mud; within a generation it was the busiest international airport on earth. We arrive rather more comfortably than the first passengers did.</p></div>
+</section>
+
+<!-- ═══════════════ FRI 7 AUG ═══════════════ -->
+<section class="page" id="d07" data-title="Fri 7 Aug" data-sub="Arrival & Recovery">
+  <div class="kicker">Friday · 7 August 2026 · Day 2</div>
+  <h1>Landing Softly — The OWO, Whitehall &amp; Mayfair Martinis</h1>
+  <p class="deck">A leisurely recovery day: check into a legend on Whitehall, peek at No. 10, then a golden amble through St James's and Mayfair — Jermyn Street, Fortnum's, Savile Row, Bond Street, Berkeley Square — ending at the most famous martini trolley in the world.</p>
+  <figure class="hero">
+    <img src="https://m.ahstatic.com/is/image/accorhotels/aja_p_6549-43?qlt=82&amp;dpr=off" data-fb="https://commons.wikimedia.org/wiki/Special:FilePath/The_Old_War_Office_Building,_Whitehall.jpg?width=1200" alt="Raffles London at The OWO exterior" onerror="imgFail(this)">
+    <figcaption>Raffles London at The OWO — Edwardian Baroque on Whitehall, reborn in 2023</figcaption>
+  </figure>
+  <ul class="tl">
+    <li><span class="when">11:05 a.m.</span><h3>Land at Heathrow</h3>
+      <p>Car into town (~45–60 min). Rooms may not be ready before mid-afternoon — drop bags, freshen up, and let the hotel work its magic.</p></li>
+    <li><span class="when">Afternoon</span><h3>Check in: Raffles London at The OWO</h3>
+      <p>See the hotel's story below — we are sleeping inside a century of British history, two minutes from Downing Street.</p></li>
+    <li><span class="when">Late afternoon</span><h3>10 Downing Street &amp; a Whitehall stroll</h3>
+      <p>The world's most famous front door is practically next door — view the gates on Whitehall, then wander past Horse Guards and through St James's Park.</p></li>
+    <li><span class="when">Afternoon amble</span><h3>St James's → Mayfair, the classy way</h3>
+      <p>Up through St James's: <strong>Jermyn Street</strong> (shirtmakers, cheesemongers, the gentleman's mile) and <strong>Fortnum &amp; Mason</strong> — the eau-de-nil grocer to the King since 1707; the food hall is mandatory. Cross Piccadilly through the Burlington Arcade to <strong>Savile Row</strong>, the home of bespoke tailoring (and the rooftop of the Beatles' last concert), then along <strong>New &amp; Old Bond Street</strong>'s flagships to <strong>Berkeley Square</strong> — listen for that nightingale — five minutes from the Connaught.</p></li>
+    <li><span class="when">~5:30 p.m.</span><h3>Martinis at the Connaught Bar</h3>
+      <p>Agostino Perrone's team wheels the legendary martini trolley to the table and builds your drink to order — choose your gin, your vermouth, your bitters. Routinely ranked among the best bars on earth. No reservations for small groups; arrive at opening to snag seats.</p></li>
+    <li><span class="when">Evening</span><h3>Dinner nearby (TBD)</h3>
+      <p>Ideas within a short stroll of the Connaught: <strong>Scott's</strong> (Mount Street seafood institution), <strong>Kitty Fisher's</strong> (candlelit Shepherd Market charm), or the <strong>Mount St. Restaurant</strong>. For a nightcap fit for a history buff: <strong>Apollo's Muse</strong>, the marble-drenched cocktail lounge inside Bacchanalia at 1 Mount Street — fourteen kinds of marble and genuine Greek and Roman antiquities, including its namesake 2nd-century statue, watching you drink. (It runs largely as a members' lounge — a dinner booking at Bacchanalia is the reliable way in.) Then an early night — Saturday is a big one.</p></li>
+  </ul>
+  <div class="links">
+    <a href="https://www.raffles.com/london/" target="_blank">Raffles London at The OWO</a>
+    <a href="https://www.the-connaught.co.uk/mayfair-luxury-bars/connaught-bar/" target="_blank">Connaught Bar</a>
+    <a href="https://www.gov.uk/government/history/10-downing-street" target="_blank">10 Downing Street</a>
+    <a href="https://www.fortnumandmason.com" target="_blank">Fortnum &amp; Mason</a>
+    <a href="https://bacchanalia.co.uk/apollos-muse/" target="_blank">Apollo's Muse</a>
+  </div>
+  <div class="divider">The house we're sleeping in</div>
+  <div class="grid g2">
+    <div class="card">
+      <h3>From War Office to Raffles</h3>
+      <p>Completed in 1906 to William Young's Edwardian Baroque design, the Old War Office rose on the site of Henry VIII's Palace of Whitehall — roughly 1,100 rooms threaded along more than two miles of corridors. From his office here, <strong>Winston Churchill</strong> served as Secretary of State for War (1919–21); Lords Haldane and Kitchener walked the same marble staircase.</p>
+    </div>
+    <div class="card">
+      <h3>Spies, Bond &amp; the rebirth</h3>
+      <p>MI5 and MI6 both trace early operations to this building, and <strong>Ian Fleming</strong> — a regular visitor — borrowed its corridors for James Bond, with several 007 films shot on location. After a meticulous seven-year restoration by hundreds of artisans, it reopened in 2023 as Raffles London at The OWO: 120 rooms and suites, nine restaurants and three bars — including a certain Spy Bar in the vaults, which we visit Saturday.</p>
+    </div>
+  </div>
+  <div class="grid g2">
+    <figure class="ph"><img src="https://m.ahstatic.com/is/image/accorhotels/aja_p_6892-63?qlt=82&amp;dpr=off" alt="Inside Raffles London at The OWO" onerror="imgFail(this)"></figure>
+    <figure class="ph"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/10_Downing_Street._MOD_45155532.jpg?width=900" alt="10 Downing Street" onerror="imgFail(this)"></figure>
+  </div>
+  <div class="card hist"><h3>For the history buff</h3>
+    <p>Our whole first day happens inside vanished <strong>Whitehall Palace</strong> — at 1,500 rooms the largest palace in Europe, Henry VIII's pleasure dome of tiltyards and cockpits, until it burned to the ground in 1698. The one great survivor, Inigo Jones's <strong>Banqueting House</strong> (1622), stands directly across from Horse Guards: it was from a window of its glorious Rubens-ceilinged hall that <strong>Charles I stepped onto the scaffold</strong> on a freezing 30 January 1649 — two minutes from our lobby. Downing Street itself was thrown up in the 1680s by Sir George Downing — Harvard's second-ever graduate and a double agent who spied for both Cromwell and the restored Charles II. And "Mayfair"? Named for the riotous fortnight-long <strong>May Fair</strong>, suppressed in the 1760s when the neighbors got too grand for it.</p></div>
+</section>
+<!-- ═══════════════ SAT 8 AUG ═══════════════ -->
+<section class="page" id="d08" data-title="Sat 8 Aug" data-sub="Markets, Richmond & Light">
+  <div class="kicker">Saturday · 8 August 2026 · Day 3 · Rowdy arrives</div>
+  <h1>Portobello, Ted Lasso's Richmond &amp; a Cathedral of Light</h1>
+  <p class="deck">Market treasure in the morning, football-fiction pilgrimage in the afternoon, rooftop dinner, an immersive light show — and a nightcap where spies once drank. John "Rowdy" Rowzee joins us today.</p>
+  <figure class="hero">
+    <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Portobello.market.london.arp.jpg?width=1400" data-fb="https://commons.wikimedia.org/wiki/Special:FilePath/Portobello_Road,_Notting_Hill.jpg?width=1400" alt="Portobello Road Market" onerror="imgFail(this)">
+    <figcaption>Portobello Road Market, Notting Hill — Saturday is the main event</figcaption>
+  </figure>
+  <ul class="tl">
+    <li><span class="when">Morning</span><h3>Notting Hill &amp; Portobello Road Market</h3>
+      <p>Saturday is <em>the</em> market day — antiques at the Notting Hill Gate end, food stalls and vintage as you head north. Go by 9:30–10 to beat the crush, and keep an eye out for the pastel houses and the famous blue door territory of the movie.</p></li>
+    <li><span class="when">~1:00 p.m.</span><h3>Uber out to Richmond — believe</h3>
+      <p>Forty-ish minutes to the prettiest village-in-a-city in London and the spiritual home of AFC Richmond. Walk <strong>Richmond Green</strong> (Ted's flat is on Paved Court, just off it), have a pint outside <strong>The Prince's Head</strong> — the Crown &amp; Anchor in the show — then stroll the riverside, one of the loveliest stretches of the Thames.</p></li>
+    <li><span class="when">~6:30 p.m.</span><h3>Rooftop dinner at Kioku by Endo</h3>
+      <p>Back at the OWO: Michelin-starred chef Endo Kazutoshi's Japanese rooftop restaurant, with panoramic views over Whitehall's rooftops toward the London Eye. Book an early table so we make the show.</p></li>
+    <li><span class="when">Evening</span><h3>Luminescence — ticketed ✓</h3>
+      <p>A 50-minute, 360° immersive spectacular: 24 laser projectors painting light across soaring interiors, a live choir, and narration recorded by Hugh Bonneville. <strong>Note:</strong> it's staged at <strong>Westminster Cathedral</strong> on Victoria Street — the striped Byzantine-style Catholic cathedral — not the Abbey. Ten minutes by car from the hotel; doors open 20 minutes before showtime.</p></li>
+    <li><span class="when">Nightcap</span><h3>The Spy Bar</h3>
+      <p>Down into the OWO's vaults, where military intelligence once kept its secrets: "home of cocktails &amp; espionage — photography forbidden." The perfect debrief with Rowdy.</p></li>
+  </ul>
+  <div class="links">
+    <a href="https://luminiscence.london-tickets.co.uk/" target="_blank">Luminescence — our tickets</a>
+    <a href="https://luminiscence.com/london/" target="_blank">Luminescence official</a>
+    <a href="https://www.raffles.com/london/dining/" target="_blank">Kioku by Endo &amp; The Spy Bar</a>
+    <a href="https://visitportobello.com/" target="_blank">Portobello Road Market</a>
+  </div>
+  <div class="grid g3">
+    <figure class="ph"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Richmond_Riverside,_London_-_Sept_2008.jpg?width=800" alt="Richmond riverside" onerror="imgFail(this)"></figure>
+    <figure class="ph"><img src="https://m.ahstatic.com/is/image/accorhotels/aja_p_6549-46?qlt=82&amp;dpr=off" alt="Kioku by Endo rooftop" onerror="imgFail(this)"></figure>
+    <figure class="ph"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Catedral_de_Westminster,_Londres,_Inglaterra,_2022-11-23,_DD_22-24_HDR.jpg?width=800" alt="Westminster Cathedral" onerror="imgFail(this)"></figure>
+  </div>
+  <div class="card hist"><h3>For the history buff</h3>
+    <p><strong>Portobello Road</strong> was a lane to Porto Bello Farm, named in patriotic fever after Admiral Vernon captured Porto Bello, Panama, from Spain in 1739; the antiques trade only arrived in the 1940s. <strong>Richmond</strong> is a Tudor stage set: Henry VII built Richmond Palace on the Green in 1501 and named it for his Yorkshire earldom — the whole London district is named after the palace, not the other way round. <strong>Elizabeth I died there in March 1603</strong>, ending the Tudor line; the old palace gateway, bearing Henry's arms, still stands beside the Green where Ted Lasso's pitch-side pub now trades. Tonight's venue, <strong>Westminster Cathedral</strong> (1895–1903), is London's great Byzantine surprise — built in striped brick and Portland stone on the site of a Victorian prison, its upper vaults still bare black brick awaiting mosaics that may take another century. The light show imagines them finished.</p></div>
+</section>
+
+<!-- ═══════════════ SUN 9 AUG ═══════════════ -->
+<section class="page" id="d09" data-title="Sun 9 Aug" data-sub="Palace & the Prime Meridian">
+  <div class="kicker">Sunday · 9 August 2026 · Day 4 · with Rowdy</div>
+  <h1>Buckingham Palace, Parliament &amp; Down the Thames to Greenwich</h1>
+  <p class="deck">Throne rooms in the morning, Westminster Abbey and a spin on the London Eye at midday, then a river cruise under Tower Bridge to stand astride the line where every day on Earth begins.</p>
+  <figure class="hero">
+    <img src="https://cmsadmin.rct.uk/sites/default/files/images/main/RCT_BP_Website_Palace_1920x750.jpg" alt="Buckingham Palace" onerror="imgFail(this)">
+    <figcaption>Buckingham Palace — the State Rooms open to visitors 9 July–27 September 2026</figcaption>
+  </figure>
+  <ul class="tl">
+    <li><span class="when">Morning</span><h3>Buckingham Palace State Rooms tour</h3>
+      <p>With Rowdy in tow: the 19 State Rooms the Royal Family uses for official occasions — the Throne Room, the White Drawing Room, the Grand Staircase and masterpieces from the Royal Collection. Timed entry (£33 advance); allow about 2–2.5 hours.</p></li>
+    <li><span class="when">Midday</span><h3>Westminster Abbey, Parliament &amp; Big Ben</h3>
+      <p>Walk down through St James's Park to Westminster. Pause at <strong>Westminster Abbey</strong> — coronation church of every monarch since 1066, resting place of Newton, Darwin and Dickens. (Sundays are worship-only: slipping into a service is free and rather wonderful; if we want the full interior tour, it's open Mon–Sat and slots neatly into Wednesday morning.) Then the classic view of the Palace of Westminster and Elizabeth Tower from Westminster Bridge.</p></li>
+    <li><span class="when">Early afternoon</span><h3>The London Eye</h3>
+      <p>Straight across the bridge to the South Bank for a 30-minute rotation on the <strong>London Eye</strong> — 25-mile views on a clear day, with everything we've been walking laid out beneath us. Book a timed slot; the pier is right below.</p></li>
+    <li><span class="when">Afternoon</span><h3>Thames cruise to Greenwich — under Tower Bridge</h3>
+      <p>Uber Boat by Thames Clippers from the London Eye pier — past Shakespeare's Globe and the Tower of London, <strong>under Tower Bridge</strong> (the best way to see it), past Wapping — and keep an eye on the south bank at Rotherhithe for <strong>The Mayflower</strong>, the oldest pub on the Thames, where the Pilgrims' ship moored in 1620; we salute it from the water. ~50 scenic minutes to maritime Greenwich: the <strong>Cutty Sark</strong>, then into the Old Royal Naval College for the <strong>Painted Hall</strong> — "Britain's Sistine Chapel," 40,000 sq ft of swirling baroque ceiling that took Sir James Thornhill nineteen years (1707–1726) to paint, and where <strong>Nelson lay in state</strong> after Trafalgar in January 1806. Then up the hill to the <strong>Royal Observatory</strong>. Stand with one foot in each hemisphere on the <strong>Prime Meridian</strong> — longitude zero, where Greenwich Mean Time was born. Summer hours run to 7 p.m.</p></li>
+    <li><span class="when">Evening</span><h3>Dinner (TBD)</h3>
+      <p>Suggestion: stay riverside at the <strong>Trafalgar Tavern</strong> — a grand 1837 Greenwich pub where Dickens set a wedding breakfast — then boat or Uber home. Or head back and keep it easy near the hotel.</p></li>
+  </ul>
+  <div class="links">
+    <a href="https://www.rct.uk/visit/the-state-rooms-buckingham-palace" target="_blank">Buckingham Palace tickets</a>
+    <a href="https://www.westminster-abbey.org/" target="_blank">Westminster Abbey</a>
+    <a href="https://www.londoneye.com" target="_blank">London Eye</a>
+    <a href="https://www.thamesclippers.com/" target="_blank">Uber Boat by Thames Clippers</a>
+    <a href="https://ornc.org/whats-here/painted-hall/" target="_blank">The Painted Hall</a>
+    <a href="https://www.rmg.co.uk/royal-observatory" target="_blank">Royal Observatory Greenwich</a>
+    <a href="https://www.parliament.uk/visiting/" target="_blank">UK Parliament visits</a>
+  </div>
+  <div class="grid g3">
+    <figure class="ph"><img src="https://www.westminster-abbey.org/media/avqcprey/abbey-drone.jpg?width=1024&amp;height=512&amp;v=1da46fc2530a9a0" data-fb="https://commons.wikimedia.org/wiki/Special:FilePath/November_2019_in_London_-_44.jpg?width=900" alt="Westminster Abbey" onerror="imgFail(this)"></figure>
+    <figure class="ph"><img src="https://cmsadmin.rct.uk/sites/default/files/images/main/RCT_BP_Website_Throne%20Room_1920x750.jpg" alt="The Throne Room" onerror="imgFail(this)"></figure>
+    <figure class="ph"><img src="https://www.thamesclippers.com/media/zkmn0r4o/jupiter-clipper-passes-the-houses-of-parliament_retouch.jpg?width=1200&amp;format=jpg&amp;quality=80" data-fb="https://commons.wikimedia.org/wiki/Special:FilePath/Houses_of_Parliament_in_2022_(cropped).jpg?width=900" alt="Clipper passing Parliament" onerror="imgFail(this)"></figure>
+    <figure class="ph"><img src="https://www.rmg.co.uk/sites/default/files/styles/large/public/2020-07/royal%20observatory%20prime%20meridian%20line.jpg.webp?itok=FX632ups" alt="Prime Meridian line" onerror="imgFail(this)"></figure>
+  </div>
+  <div class="card hist"><h3>For the history buff</h3>
+    <p><strong>Buckingham Palace</strong> began in 1703 as a duke's townhouse; George III bought it in 1761 as a family retreat for Queen Charlotte, and it only became the sovereign's official residence when the 18-year-old <strong>Victoria moved in, three weeks into her reign, in 1837</strong>. <strong>Westminster Abbey</strong> has crowned every monarch since William the Conqueror on Christmas Day 1066. And <strong>Greenwich</strong> may be the most historic mile in England: the riverside lawns were the <strong>Palace of Placentia</strong>, birthplace of Henry VIII and Elizabeth I; Charles II founded the Royal Observatory in 1675 specifically to crack the longitude problem that was drowning his sailors — John Harrison's miracle clocks, which finally solved it, are displayed inside. In 1884, delegates from 25 nations meeting in Washington voted to run the world's Prime Meridian through this hilltop, which is why every clock on Earth still answers, ultimately, to Greenwich.</p></div>
+</section>
+
+<!-- ═══════════════ MON 10 AUG ═══════════════ -->
+<section class="page" id="d10" data-title="Mon 10 Aug" data-sub="Churchill, Pubs & Evensong">
+  <div class="kicker">Monday · 10 August 2026 · Day 5</div>
+  <h1>War Rooms, a Proper Pub Crawl &amp; Evensong at St Paul's</h1>
+  <p class="deck">Churchill's bunker by morning, Spitfires by noon, then a great historic-pub ramble: Shakespeare's Globe and the George Inn on Bankside, Fleet Street and Ye Olde Cheshire Cheese, Evensong under Wren's dome, and Bow Street, Trafalgar Square, Leicester Square and Soho — capped with dinner at the oldest restaurant in London.</p>
+  <figure class="hero">
+    <img src="https://www.iwm.org.uk/sites/default/files/2017-11/iwm_churchill.jpg" alt="Churchill War Rooms" onerror="imgFail(this)">
+    <figcaption>Churchill War Rooms — the secret bunker beneath Whitehall, frozen in 1945</figcaption>
+  </figure>
+  <ul class="tl">
+    <li><span class="when">9:30 a.m.</span><h3>Churchill War Rooms</h3>
+      <p>Five minutes' walk from the hotel: the underground nerve centre where Churchill and his War Cabinet ran the Second World War, left exactly as it was when the lights were switched off in 1945. Prebook the first slot; ~2 hours with the excellent Churchill Museum.</p></li>
+    <li><span class="when">Late morning</span><h3>Imperial War Museum</h3>
+      <p>Across the river in Lambeth — free entry, with the Spitfire and V-2 hanging in the great atrium. The First World War galleries and Holocaust galleries are world class; be selective, it's vast.</p></li>
+    <li><span class="when">Early afternoon</span><h3>Bankside: Shakespeare's Globe &amp; the George Inn</h3>
+      <p>From the IWM, hop to the river and walk the South Bank past <strong>Shakespeare's Globe</strong> — the faithful oak-and-thatch reconstruction of the 1599 original, steps from where the first one stood. Detour into Borough for the <strong>George Inn</strong>, London's last surviving galleried coaching inn (1677) — Dickens drank here and put it in <em>Little Dorrit</em>. Walk-by or quick half; we're pacing ourselves.</p></li>
+    <li><span class="when">Mid-afternoon</span><h3>Millennium Bridge, Fleet Street &amp; Ye Olde Cheshire Cheese</h3>
+      <p>Cross the Millennium Bridge to St Paul's, then stroll <strong>Fleet Street</strong> — old newspaper row, where every great British paper once thundered off the presses. Slip through the gateway into <strong>Middle Temple</strong>: one of the four ancient Inns of Court, a hidden world of gas-lit lanes, collegiate courtyards and gardens running down to the Thames. Its Elizabethan <strong>Middle Temple Hall</strong> (1573), under a magnificent double hammerbeam roof, hosted the first recorded performance of <em>Twelfth Night</em> in 1602 — quite possibly with Shakespeare in the cast — and the round <strong>Temple Church</strong> next door was built by the Knights Templar in 1185. Then duck down the alley to <strong>Ye Olde Cheshire Cheese</strong> (rebuilt 1667): gloomy, sawdusty and perfect — Dr Johnson, Dickens and Twain all drank in its vaults.</p></li>
+    <li><span class="when">5:00 p.m.</span><h3>Evensong at St Paul's Cathedral</h3>
+      <p>Back up Ludgate Hill for choral evensong under the dome — free to attend, about 45 minutes, and one of the most transporting things you can do in London. Arrive by 4:40 for a seat under the crossing.</p></li>
+    <li><span class="when">Early evening</span><h3>Covent Garden, Bow Street &amp; the West End squares</h3>
+      <p>West to the Covent Garden piazza and market halls, then <strong>Bow Street</strong> — the Royal Opera House on one side, and the site of the old magistrates' court that gave the world the Bow Street Runners, London's first police force. Pub roll-call as we go (walk-bys unless thirst dictates otherwise): the <strong>Lamb &amp; Flag</strong> (1772, up its fighting alley — Dickens's local), the <strong>Harp</strong> (tiny, glorious), then through <strong>Trafalgar Square</strong> (Nelson, the lions, the National Gallery steps) and <strong>Leicester Square</strong> into Soho for the <strong>Dog &amp; Duck</strong> (1897 glazed-tile jewel — Orwell's local) and the <strong>French House</strong> (half-pints only; De Gaulle's wartime HQ-in-exile).</p></li>
+    <li><span class="when">Evening</span><h3>Dinner at Rules (and a rooftop nightcap?)</h3>
+      <p><strong>Rules</strong>, Covent Garden — opened 1798, London's oldest restaurant: game, oysters, claret and red-velvet Edwardian glamour. Excellent instinct; book it. Afterwards: good news — the <strong>El Fenn rooftop pop-up is confirmed for our dates</strong> (25 June–31 August 2026). Marrakech's legendary El Fenn takes over Flute, the rooftop bar at Broadwick Soho — lanterns, Moroccan cocktails (saffron, fig, hibiscus), North African DJs and skyline views. It's right in Soho, minutes from the evening's route; book a table in advance.</p></li>
+  </ul>
+  <div class="links">
+    <a href="https://www.iwm.org.uk/visits/churchill-war-rooms" target="_blank">Churchill War Rooms</a>
+    <a href="https://www.iwm.org.uk/visits/iwm-london" target="_blank">Imperial War Museum</a>
+    <a href="https://www.stpauls.co.uk/" target="_blank">St Paul's Cathedral</a>
+    <a href="https://www.shakespearesglobe.com" target="_blank">Shakespeare's Globe</a>
+    <a href="https://www.middletemple.org.uk" target="_blank">Middle Temple</a>
+    <a href="https://rules.co.uk/" target="_blank">Rules Restaurant</a>
+    <a href="https://el-fenn.com/el-fenn-at-broadwick-soho/" target="_blank">El Fenn × Broadwick Soho</a>
+  </div>
+  <div class="grid g3">
+    <figure class="ph"><img src="https://www.iwm.org.uk/sites/default/files/2018-01/IWMLondon_Atrium_Spitfire_V2.jpg" alt="IWM London atrium" onerror="imgFail(this)"></figure>
+    <figure class="ph"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Covent_Garden_Interior_May_2006_crop.jpg?width=800" alt="Covent Garden market hall" onerror="imgFail(this)"></figure>
+    <figure class="ph"><img src="https://rules.co.uk/wp-content/uploads/2024/05/Rules-Restaurant-Tables-Close-up-Table-Settings.jpg" alt="Rules Restaurant" onerror="imgFail(this)"></figure>
+  </div>
+  <div class="grid g3">
+    <figure class="ph"><img src="https://www.stpauls.co.uk/sites/default/files/2026-02/st_pauls.png" alt="St Paul's Cathedral" onerror="imgFail(this)"></figure>
+    <figure class="ph"><img src="https://el-fenn.b-cdn.net/wp-content/uploads/2026/04/Broadwick-Soho-x-El-Fenn-Rooftop-Table.jpg" alt="El Fenn at Broadwick Soho rooftop" onerror="imgFail(this)"></figure>
+    <div class="card note"><h3>Pacing tip</h3>
+      <p>This is the fullest day of the week — but the pub list is a <em>walk-by</em> list, not homework. If it needs trimming, the IWM is the flexible piece; the War Rooms, the Globe-to-Fleet-Street ramble, Evensong and Rules are the keepers. (The rest of the pub roster — Spaniards Inn, Holy Tavern, Mayflower — is folded into Sunday and Tuesday.)</p></div>
+  </div>
+  <div class="card hist"><h3>For the history buff</h3>
+    <p>The <strong>War Rooms went operational on 27 August 1939</strong> — six days before Hitler invaded Poland — and when the lights were switched off in 1945, the maps, pins and sugar cubes in a bureaucrat's drawer were simply left where they lay. <strong>St Paul's</strong> is at least the fourth cathedral on this hilltop since 604 AD; Old St Paul's, one of medieval Europe's largest buildings, burned in the Great Fire of 1666, and Wren's replacement — topped out in 1710 — survived the night of 29 December 1940, the "Second Great Fire of London," only because volunteer fire-watchers smothered incendiaries on the dome while the City burned around it. <strong>Fleet Street</strong> has been printing since about 1500; Dr Johnson compiled his Dictionary in a court just behind the Cheshire Cheese. In the <strong>George Inn's</strong> galleried yard, plays were staged in Shakespeare's own day. And <strong>Bow Street's</strong> magistrates' court gave London the Bow Street Runners (1749) — founded by Henry Fielding, who wrote <em>Tom Jones</em> between arraignments.</p></div>
+</section>
+
+<!-- ═══════════════ TUE 11 AUG ═══════════════ -->
+<section class="page" id="d11" data-title="Tue 11 Aug" data-sub="Parks, Palaces & Harrods">
+  <div class="kicker">Tuesday · 11 August 2026 · Day 6</div>
+  <h1>Highgate, Hyde Park, Kensington, Harrods &amp; Two Great Bars</h1>
+  <p class="deck">Victorian gothic in the morning (with two legendary pub stops on the way down), royal parks, tea at Kensington Palace and retail majesty all afternoon, then martinis at the Connaught and sundowners on the Berkeley roof.</p>
+  <figure class="hero">
+    <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Hyde_Park_London_from_the_air.jpg?width=1400" alt="Hyde Park from the air" onerror="imgFail(this)">
+    <figcaption>Hyde Park — 350 acres of green in the middle of the city</figcaption>
+  </figure>
+  <ul class="tl">
+    <li><span class="when">Morning</span><h3>Highgate Cemetery</h3>
+      <p>Start north (30 min by Uber): London's most atmospheric Victorian cemetery — ivy-clad angels, the Egyptian Avenue, and residents from Karl Marx to George Eliot to George Michael. Open 10–5; the guided tour of the West side is the way to see it.</p></li>
+    <li><span class="when">On the way down</span><h3>Two pub legends: The Spaniards Inn &amp; The Holy Tavern</h3>
+      <p>Five minutes from Highgate on the edge of Hampstead Heath sits <strong>The Spaniards Inn</strong> (1585) — Keats wrote here, Dickens wrote about it, and highwayman Dick Turpin allegedly hid upstairs. Then route the car back through Clerkenwell past <strong>The Holy Tavern</strong> on Britton Street, the tiny candle-lit Georgian gem long known as the Jerusalem Tavern. Walk-bys or a quick half — the day is young.</p></li>
+    <li><span class="when">Midday</span><h3>Hyde Park &amp; Kensington Gardens</h3>
+      <p>Down to the park: the Serpentine, Rotten Row, the Diana Memorial Fountain — then west through Kensington Gardens to <strong>Kensington Palace</strong>, childhood home of Victoria and London home of the Waleses.</p></li>
+    <li><span class="when">~3:00 p.m.</span><h3>Afternoon tea at Kensington Palace</h3>
+      <p>Tea in the palace gardens — scones, sandwiches and something sparkling at the palace's garden café-pavilion (book via Historic Royal Palaces when reserving palace tickets).</p></li>
+    <li><span class="when">Afternoon</span><h3>Harrods &amp; a Chelsea wander</h3>
+      <p>Knightsbridge's 1905 terracotta palace — the Food Halls alone justify the visit (1.1 million sq ft; Europe's largest department store). Then amble south through Chelsea: Sloane Square, the King's Road, garden squares and mews.</p></li>
+    <li><span class="when">~5:30 p.m.</span><h3>Martinis at the Connaught Bar — round two</h3>
+      <p>By popular demand. The trolley returns.</p></li>
+    <li><span class="when">Sunset</span><h3>Sundowners at the Berkeley rooftop</h3>
+      <p>A few minutes away in Knightsbridge, The Berkeley's rooftop — with its famous open-air pool terrace — for golden-hour drinks to close the day.</p></li>
+  </ul>
+  <div class="links">
+    <a href="https://highgatecemetery.org/" target="_blank">Highgate Cemetery</a>
+    <a href="https://www.hrp.org.uk/kensington-palace/" target="_blank">Kensington Palace</a>
+    <a href="https://www.harrods.com/" target="_blank">Harrods</a>
+    <a href="https://www.the-connaught.co.uk/mayfair-luxury-bars/connaught-bar/" target="_blank">Connaught Bar</a>
+    <a href="https://www.the-berkeley.co.uk/restaurants-bars/" target="_blank">The Berkeley</a>
+  </div>
+  <div class="grid g3">
+    <figure class="ph"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Highgate_Cemetery_East.jpg?width=800" alt="Highgate Cemetery" onerror="imgFail(this)"></figure>
+    <figure class="ph"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Kensington_Palace,_the_South_Front_-_geograph.org.uk_-_287402.jpg?width=800" alt="Kensington Palace" onerror="imgFail(this)"></figure>
+    <figure class="ph"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Harrods_at_Night,_London_-_Nov_2012.jpg?width=800" alt="Harrods at night" onerror="imgFail(this)"></figure>
+  </div>
+  <div class="grid g2">
+    <figure class="ph"><img src="https://library.maybourne.com/transform/8d5ab76f-ffc3-4616-a7be-5c3267b3fa8f/CON-EXTERIOR-01" alt="The Connaught, Mayfair" onerror="imgFail(this)"></figure>
+    <figure class="ph"><img src="https://library.maybourne.com/transform/fd103c74-0fff-42de-a8de-6c7534d17fe2/BER-ROOFTOP-POOL-CAPRI-IN-THE-CITY-14?format=avif&amp;quality=80&amp;io=transform%3Afill%2Cwidth%3A1200%2Cheight%3A1200" data-fb="https://library.maybourne.com/transform/80652645-025b-4fb4-be42-37f1ed17729d/BER-EXTERIOR-03" alt="The Berkeley rooftop" onerror="imgFail(this)"></figure>
+  </div>
+  <div class="card hist"><h3>For the history buff</h3>
+    <p><strong>Hyde Park</strong> was monastery land until Henry VIII seized it from Westminster Abbey's monks in 1536 as a private deer-hunting ground; Charles I opened it to the public, and in 1851 it held the <strong>Crystal Palace and the Great Exhibition</strong> — six million Victorians came to see the future. <strong>Kensington Palace</strong> was bought by asthmatic William III in 1689 to escape Whitehall's river damp; here, before dawn on <strong>20 June 1837, the 18-year-old Princess Victoria</strong> was woken in her nightgown to be told her uncle was dead and she was Queen. The <strong>Spaniards Inn</strong> (1585) appears in <em>The Pickwick Papers</em> and <em>Dracula</em>, and legend insists highwayman Dick Turpin's father once kept it. Even <strong>Harrods</strong> is a history lesson: Charles Henry Harrod's little 1849 grocery grew into the terracotta palace of 1905 — its Egyptian-revival escalator wasn't London's first, but its 1898 "moving staircase" was, with brandy offered at the top to steady the nerves.</p></div>
+</section>
+
+<!-- ═══════════════ WED 12 AUG ═══════════════ -->
+<section class="page" id="d12" data-title="Wed 12 Aug" data-sub="Museums & Bloomsbury">
+  <div class="kicker">Wednesday · 12 August 2026 · Day 7</div>
+  <h1>The British Museum, Bloomsbury &amp; Marylebone</h1>
+  <p class="deck">Seven million objects in the morning, literary squares, a canal-side walk, Liberty's Tudor palace of shopping, the BBC's old local by the Langham — and a rooftop of Craig's choosing at dusk.</p>
+  <figure class="hero">
+    <img src="https://www.britishmuseum.org/sites/default/files/styles/1_1_media_small/public/2019-10/Great%20Court%2004.jpg?h=b771c6d0&amp;itok=zzSdgfuN" alt="British Museum Great Court" onerror="imgFail(this)">
+    <figcaption>The Great Court — Norman Foster's glass roof over the world's oldest national museum</figcaption>
+  </figure>
+  <ul class="tl">
+    <li><span class="when">10:00 a.m.</span><h3>The British Museum</h3>
+      <p>Free entry, doors at 10. The hit list: the Rosetta Stone, the Parthenon sculptures, the Egyptian mummies, the Sutton Hoo treasure and the Lewis Chessmen — all under Foster's spectacular Great Court roof. (This is the anthropology-museum fix: the museum of humanity itself.) Two to three hours, then out before fatigue wins.</p></li>
+    <li><span class="when">Afternoon</span><h3>Bloomsbury wander</h3>
+      <p>The leafy squares of the Bloomsbury Group — Russell Square, Bedford Square's perfect Georgian terraces, the blue plaques of Virginia Woolf's old neighborhood — with a stop for coffee among the bookshops.</p></li>
+    <li><span class="when">Mid-afternoon</span><h3>Marylebone village &amp; a canal walk</h3>
+      <p>West to Marylebone High Street: <strong>Daunt Books</strong> (the most beautiful bookshop in London, Edwardian oak galleries), cheese at La Fromagerie, handsome mews-lined side streets — then up to the <strong>Regent's Canal</strong>: join the towpath by Regent's Park (or start at Little Venice's painted narrowboats) and walk the leafy, waterside stretch as far as feels good. Camden Lock is ~50 minutes if we're ambitious.</p></li>
+    <li><span class="when">Late afternoon</span><h3>The George, the Langham &amp; Liberty</h3>
+      <p>Back down Portland Place past the grand old <strong>Langham</strong> hotel to <strong>The George</strong> on Great Portland Street — the BBC's storied local (Dylan Thomas and the wartime broadcasters propped up this bar). Then five minutes south to <strong>Liberty</strong>: the 1924 Tudor-revival mothership built from the timbers of two Royal Navy ships, still the most beautiful place in London to buy a scarf.</p></li>
+    <li><span class="when">Sunset</span><h3>Rooftop sundowners — dealer's choice: Craig</h3>
+      <p>Craig picks the roof. Candidates to consider: <strong>The Rooftop</strong> at Trafalgar St James (dome views of Nelson's Column), <strong>Radio Rooftop</strong> at ME London (Strand panoramas), or <strong>Aqua Kyoto</strong> off Regent Street.</p></li>
+  </ul>
+  <div class="links">
+    <a href="https://www.britishmuseum.org/" target="_blank">British Museum</a>
+    <a href="https://www.libertylondon.com" target="_blank">Liberty</a>
+    <a href="https://www.coventgarden.london/" target="_blank">Covent Garden (nearby)</a>
+  </div>
+  <div class="card hist"><h3>For the history buff</h3>
+    <p>The <strong>British Museum</strong> (founded 1753, opened 1759) was the world's first free national public museum — seeded by physician Sir Hans Sloane's bequest of 71,000 curiosities, accepted by Parliament in lieu of £20,000 to his daughters. Inside: the <strong>Rosetta Stone</strong> (seized from Napoleon's savants in 1801, the key that unlocked hieroglyphs) and the Sutton Hoo ship burial that rewrote the "Dark Ages." <strong>Bloomsbury's</strong> squares housed the Bloomsbury Group — Virginia Woolf, Keynes, Forster — who famously "lived in squares, painted in circles and loved in triangles." The <strong>Regent's Canal</strong> (1820) was John Nash's freight highway; horse-drawn barges hauled coal along today's towpath into the 1950s. And <strong>Liberty's</strong> Tudor-revival building (1924) is honest fakery with real bones — its timbers came from two broken-up Royal Navy warships, HMS <em>Impregnable</em> and HMS <em>Hindustan</em>.</p></div>
+</section>
+
+<!-- ═══════════════ THU 13 AUG ═══════════════ -->
+<section class="page" id="d13" data-title="Thu 13 Aug" data-sub="To Coworth Park">
+  <div class="kicker">Thursday · 13 August 2026 · Day 8 · Wedding week begins</div>
+  <h1>The Dorchester Rendezvous → Coworth Park</h1>
+  <p class="deck">Farewell Whitehall. We join the wedding party on Park Lane and roll out to a Georgian manor in the Berkshire countryside.</p>
+  <figure class="hero">
+    <img src="https://www.dorchestercollection.com/media/k3yboroy/exterior-snow-coworth-park_lighter.jpg" data-fb="https://www.dorchestercollection.com/media/j1bdxtd4/coworth-park_summer-meadow_exterior-mansion-house_dorchester-colletion-42.jpg" alt="Coworth Park" onerror="imgFail(this)">
+    <figcaption>Coworth Park, Ascot — the Dorchester Collection's country house estate</figcaption>
+  </figure>
+  <ul class="tl">
+    <li><span class="when">Morning</span><h3>Check out of the OWO</h3>
+      <p>One last breakfast under the chandeliers, then bags down and a short hop across to Mayfair.</p></li>
+    <li><span class="when">Midday</span><h3>Meet the wedding group at The Dorchester</h3>
+      <p>Park Lane's 1931 grande dame. Gather in <strong>The Promenade</strong> — champagne or a proper afternoon tea while the group assembles.</p></li>
+    <li><span class="when">Afternoon</span><h3>Out to Coworth Park, Ascot</h3>
+      <p>About an hour west: a Georgian mansion set in 240 acres of parkland, meadows and polo lawns — the only hotel in the UK with its own polo fields, and neighbor to Windsor Great Park. Settle in, explore the grounds, dinner with the wedding crowd.</p></li>
+  </ul>
+  <div class="links">
+    <a href="https://www.dorchestercollection.com/london/the-dorchester/" target="_blank">The Dorchester</a>
+    <a href="https://www.dorchestercollection.com/ascot/coworth-park/" target="_blank">Coworth Park</a>
+  </div>
+  <div class="grid g2">
+    <figure class="ph"><img src="https://www.dorchestercollection.com/media/vmrapdnx/the-dorchester_exterior-fascade_hero_dorchester-collection.jpg" alt="The Dorchester" onerror="imgFail(this)"></figure>
+    <figure class="ph"><img src="https://www.dorchestercollection.com/media/fdvgbwkc/the-dorchester_-the-promenade_drochester-collection-full-size.jpg" alt="The Promenade at The Dorchester" onerror="imgFail(this)"></figure>
+  </div>
+  <div class="card hist"><h3>For the history buff</h3>
+    <p><strong>The Dorchester</strong> (1931) was one of the first great reinforced-concrete buildings in London — so solid it was considered bomb-proof, which is why <strong>General Eisenhower took a suite here in 1944</strong> while planning the liberation of Europe, and cabinet ministers rode out the Blitz in its basement. <strong>Coworth Park's</strong> Georgian mansion dates from 1776, on ancient manor lands hard against <strong>Windsor Great Park</strong> — a royal hunting forest for nearly a thousand years, where the ghost of Herne the Hunter (Shakespeare mentions him) is said to ride on stormy nights. Sleep well.</p></div>
+</section>
+
+<!-- ═══════════════ FRI 14 AUG ═══════════════ -->
+<section class="page" id="d14" data-title="Fri 14 Aug" data-sub="Windsor & Falconry">
+  <div class="kicker">Friday · 14 August 2026 · Day 9</div>
+  <h1>Windsor Castle &amp; Hawks on the Glove</h1>
+  <p class="deck">A morning in the world's oldest occupied castle, an afternoon flying birds of prey over the estate.</p>
+  <figure class="hero">
+    <img src="https://cmsadmin.rct.uk/sites/default/files/images/main/wc%20hero%201920_0.jpg" alt="Windsor Castle" onerror="imgFail(this)">
+    <figcaption>Windsor Castle — nearly 1,000 years of royal residence, 15 minutes from Coworth Park</figcaption>
+  </figure>
+  <ul class="tl">
+    <li><span class="when">Morning</span><h3>Windsor Castle tour</h3>
+      <p>Fifteen minutes from the hotel. The State Apartments, Queen Mary's Dolls' House, and <strong>St George's Chapel</strong> — resting place of ten monarchs including Henry VIII and Queen Elizabeth II. Prebook (£32 advance); if the King's in residence, the Royal Standard flies from the Round Tower.</p></li>
+    <li><span class="when">Afternoon</span><h3>Falconry at Coworth Park</h3>
+      <p>Back on the estate: hawks and owls to the glove over the parkland — arrange through the concierge. The birds do not care about your dinner plans; it's magnificent.</p></li>
+    <li><span class="when">Evening</span><h3>Pre-wedding festivities</h3>
+      <p>Whatever the wedding party has planned — or a quiet one at The Barn, Coworth's rustic-side restaurant. Big day tomorrow.</p></li>
+  </ul>
+  <div class="links">
+    <a href="https://www.rct.uk/visit/windsor-castle" target="_blank">Windsor Castle tickets</a>
+    <a href="https://www.dorchestercollection.com/ascot/coworth-park/" target="_blank">Coworth Park experiences</a>
+  </div>
+  <div class="grid g2">
+    <figure class="ph"><img src="https://cmsadmin.rct.uk/sites/default/files/images/main/wc%20hero%202%201920.jpg" alt="St George's Hall, Windsor" onerror="imgFail(this)"></figure>
+    <figure class="ph"><img src="https://www.dorchestercollection.com/media/j1bdxtd4/coworth-park_summer-meadow_exterior-mansion-house_dorchester-colletion-42.jpg" alt="Coworth Park meadows" onerror="imgFail(this)"></figure>
+  </div>
+  <div class="card hist"><h3>For the history buff</h3>
+    <p><strong>Windsor</strong> is the oldest and largest occupied castle in the world — begun by <strong>William the Conqueror around 1070</strong> as one of a ring of fortresses guarding London, and home to 40 monarchs since. <strong>St George's Chapel</strong> is the seat of the Order of the Garter, the oldest order of chivalry in existence (1348 — <em>honi soit qui mal y pense</em>), and beneath its Perpendicular vaults lie ten monarchs, from Henry VIII (beside Jane Seymour, his favorite wife) to Elizabeth II. As for the <strong>falconry</strong>: you'll be practicing the oldest field sport in England — medieval law actually ranked which bird you could fly by social class, a gyrfalcon for a king, a goshawk for a yeoman. Fitting warm-up for a castle morning.</p></div>
+</section>
+
+<!-- ═══════════════ SAT 15 AUG ═══════════════ -->
+<section class="page" id="d15" data-title="Sat 15 Aug" data-sub="THE WEDDING">
+  <div class="kicker">Saturday · 15 August 2026 · Day 10</div>
+  <h1>THE WEDDING 🥂</h1>
+  <p class="deck">The day the whole trip orbits around. Leisurely morning, then glad rags on.</p>
+  <figure class="hero">
+    <img src="https://www.dorchestercollection.com/media/j1bdxtd4/coworth-park_summer-meadow_exterior-mansion-house_dorchester-colletion-42.jpg" alt="Coworth Park in summer" onerror="imgFail(this)">
+    <figcaption>Coworth Park in high summer — not a bad spot for it</figcaption>
+  </figure>
+  <ul class="tl">
+    <li><span class="when">Morning</span><h3>Take it slow</h3>
+      <p>Sleep in. Long breakfast, a walk through the wildflower meadows, the spa or the pool — nothing scheduled, on purpose.</p></li>
+    <li><span class="when">Afternoon → late</span><h3>Ceremony &amp; celebration</h3>
+      <p>Steam the outfits, mind the timeline, charge the phone for photos. Then: the vows, the toasts, and dancing until they turn the lights on.</p></li>
+  </ul>
+  <div class="card note"><h3>Logistics note</h3>
+    <p>Confirm tomorrow's Heathrow car tonight — airport transfers book up fast on wedding weekends.</p></div>
+  <div class="card hist"><h3>For the history buff</h3>
+    <p>A thoroughly historic spot to be married beside: next door, <strong>Queen Anne founded Ascot Racecourse in 1711</strong> after riding out from Windsor and declaring the heath "ideal for horses to gallop at full stretch" — Royal Ascot has run ever since. And English weddings themselves carry deep time: "tying the knot," the best man (originally a swordsman to fend off rival suitors), and the toast all predate the Tudors. Raise a glass accordingly.</p></div>
+</section>
+
+<!-- ═══════════════ SUN 16 AUG ═══════════════ -->
+<section class="page" id="d16" data-title="Sun 16 Aug" data-sub="Homeward">
+  <div class="kicker">Sunday · 16 August 2026 · Day 11</div>
+  <h1>Cheerio — Heathrow &amp; Home to LAX</h1>
+  <p class="deck">One last English breakfast in the countryside, then the nonstop home — landing in Los Angeles the same afternoon.</p>
+  <figure class="hero">
+    <img src="https://www.dorchestercollection.com/media/j1bdxtd4/coworth-park_summer-meadow_exterior-mansion-house_dorchester-colletion-42.jpg" alt="Coworth Park meadows" onerror="imgFail(this)">
+    <figcaption>One last morning at Coworth Park before the flight home</figcaption>
+  </figure>
+  <ul class="tl">
+    <li><span class="when">Morning</span><h3>Slow farewell at Coworth</h3>
+      <p>Post-wedding breakfast with the group, a final walk through the meadows, goodbyes all around.</p></li>
+    <li><span class="when">Midday</span><h3>Car to Heathrow</h3>
+      <p>Only ~40 minutes from Coworth Park — one of the perks of Ascot. Allow 3 hours before departure; a farewell glass in the lounge is mandatory.</p></li>
+    <li><span class="when">Afternoon</span><h3>Nonstop LHR → LAX</h3>
+      <p>Roughly 11 hours westbound, chasing the sun — wheels down at LAX the same afternoon, California time. Eleven days, one wedding, an uncountable number of martinis. Trip of the year, concluded.</p></li>
+  </ul>
+  <div class="links">
+    <a href="https://www.aa.com" target="_blank">American Airlines</a>
+    <a href="https://www.heathrow.com" target="_blank">Heathrow Airport</a>
+  </div>
+  <div class="card hist"><h3>One last one for the history buff</h3>
+    <p>You'll be flying a corridor with a pedigree: the first commercial transatlantic flights out of London were flying boats from Southampton Water, and Heathrow's first scheduled departure in 1946 was a converted Lancaster bomber bound for Buenos Aires. Eleven hours to Los Angeles would have taken the <em>Mayflower</em> sixty-six days. Progress — though they didn't have to take their shoes off at security.</p></div>
+</section>
+
+</main>
+<footer>Made for George · August 2026 · Mind the gap</footer>
+<script>
+function imgFail(img){const fb=img.getAttribute('data-fb');
+  if(fb){img.removeAttribute('data-fb');img.src=fb;}
+  else{const f=img.closest('figure');(f||img).style.display='none';}}
+
+const pages=[...document.querySelectorAll('section.page')];
+const nav=document.getElementById('nav');
+
+// Build nav buttons
+pages.forEach(p=>{
+  const b=document.createElement('button');
+  b.innerHTML=`${p.dataset.title}<small>${p.dataset.sub}</small>`;
+  b.dataset.target=p.id;
+  b.onclick=()=>go(p.id);
+  nav.appendChild(b);
+});
+
+// Build home day cards
+const cardsBox=document.getElementById('dayCards');
+if(cardsBox){
+  pages.filter(p=>p.id!=='home').forEach(p=>{
+    const deck=p.querySelector('.deck');
+    const c=document.createElement('div');
+    c.className='day-card';
+    c.innerHTML=`<div class="d">${p.dataset.title}</div><h3>${p.dataset.sub}</h3><p>${deck?deck.textContent.slice(0,110)+'…':''}</p>`;
+    c.onclick=()=>go(p.id);
+    cardsBox.appendChild(c);
+  });
+}
+
+// Pager (prev/next) on each page
+pages.forEach((p,i)=>{
+  const div=document.createElement('div');
+  div.className='pager';
+  const prev=pages[i-1], next=pages[i+1];
+  div.innerHTML=
+    (prev?`<button onclick="go('${prev.id}')">← ${prev.dataset.title}</button>`:'<span></span>')+
+    (next?`<button onclick="go('${next.id}')">${next.dataset.title} →</button>`:'<span></span>');
+  p.appendChild(div);
+});
+
+function go(id){
+  if(location.hash!=='#'+id){history.pushState(null,'','#'+id);}
+  render();
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function render(){
+  const id=(location.hash||'#home').slice(1);
+  pages.forEach(p=>p.classList.toggle('active',p.id===id));
+  nav.querySelectorAll('button').forEach(b=>{
+    b.classList.toggle('active',b.dataset.target===id);
+    if(b.dataset.target===id)b.scrollIntoView({inline:'center',block:'nearest',behavior:'smooth'});
+  });
+}
+window.addEventListener('popstate',render);
+window.addEventListener('hashchange',render);
+render();
+</script>
+</body>
+</html>
